@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lily Valentine Story 💐❤️</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#fff5f8,#ffeef6);
+  overflow-x: hidden;
+}
+
+h1 { color:#e84c88; margin-top:0; }
+p { color:#444; line-height:1.6; }
+
+/* ===== PETALS ===== */
+.petals { position:fixed; inset:0; pointer-events:none; }
+.petal {
+  position:absolute;
+  font-size:22px;
+  animation:fall linear forwards;
+}
+@keyframes fall {
+  from { transform:translateY(-10vh) rotate(0deg); }
+  to { transform:translateY(110vh) rotate(360deg); }
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page {
+  display:none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.page.active { display:flex; }
+
+.card {
+  background:rgba(255,255,255,0.96);
+  border-radius:24px;
+  padding:28px;
+  width:95%;
+  max-width:900px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+/* ===== STICK FIGURE (BETTER LOOKING) ===== */
+.stickScene {
+  font-size:70px;
+  margin-bottom:10px;
+  animation:bounce 1.8s infinite;
+}
+@keyframes bounce {
+  0%,100%{transform:translateY(0);} 
+  50%{transform:translateY(-8px);} 
+}
+
+/* ===== BUTTONS ===== */
+.buttons { position:relative; height:90px; margin-top:20px; }
+button {
+  padding:14px 26px;
+  font-size:18px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+}
+
+.yesBtn { background:#e84c88; color:white; }
+
+.noBtn {
+  position:absolute;
+  background:white;
+  border:2px solid #e84c88;
+  color:#e84c88;
+}
+
+.joke { color:#e84c88; margin-top:10px; min-height:22px; }
+
+/* ===== GIFT GRID ===== */
+.gifts {
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.gift {
+  font-size:50px;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.gift:hover { transform:scale(1.2); }
+
+/* ===== GIFT LAYOUT ===== */
+.giftLayout {
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+
+.giftText {
+  flex:1 1 320px;
+  font-size:16px;
+}
+
+.phoneFrame {
+  flex:1 1 260px;
+  max-width:320px;
+  aspect-ratio:9/16;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  background:#000;
+}
+
+.phoneFrame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.backBtn {
+  margin-top:15px;
+  background:#eee;
+}
+
+.center { text-align:center; }
+
+</style>
+</head>
+
+<body>
+
+<div class="petals" id="petals"></div>
+<audio id="song" src="Drake - Shut it down (Lyrics) ft. The Dream you would shut it down down down [Tiktok Song] - Twins Lyrics.mp3" loop></audio>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page active" id="page1">
+<div class="card center">
+
+<div class="stickScene">🧍‍♂️💐 → 🧍‍♀️</div>
+<h1>Will you be my Valentine?</h1>
+<p>This little guy gathered all his courage just to ask you something important…</p>
+
+<div class="buttons">
+<button class="yesBtn" onclick="goYes()">Yes ❤️</button>
+<button class="noBtn" id="noBtn">No</button>
+</div>
+
+<div class="joke" id="joke"></div>
+
+</div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page" id="page2">
+<div class="card center">
+
+<h1>OH SNAP… YOU SAID YES 😄💖</h1>
+<p>You just unlocked secret romantic gifts.</p>
+
+<div class="gifts">
+<div class="gift" onclick="openGift(3)">💌</div>
+<div class="gift" onclick="openGift(4)">🎁</div>
+<div class="gift" onclick="openGift(5)">🌹</div>
+</div>
+
+<button class="backBtn" onclick="showPage(1)">Back to Valentine Page</button>
+
+</div>
+</div>
+
+<!-- ================= GIFT 1 ================= -->
+<div class="page" id="page3">
+<div class="card">
+<h1>Love Letter 💌</h1>
+
+<div class="giftLayout">
+
+<div class="giftText">
+<p>
+My love, every moment with you feels like a quiet miracle unfolding in real time.
+When I think about us, I think about laughter that heals,
+comfort that feels like home,
+and a future that suddenly makes perfect sense.
+
+You are the warmth in my ordinary days,
+the calm in my chaos,
+and the smile I carry even when you’re not around.
+Loving you is not just something I do —
+it’s something I wake up grateful for.
+
+If I could choose again and again,
+in every version of life,
+it would always be you.
+</p>
+</div>
+
+<div class="phoneFrame">
+<img src="WhatsApp Image 2026-02-05 at 08.48.38 (1).jpeg">
+</div>
+
+</div>
+
+<button class="backBtn" onclick="showPage(2)">Back to Gifts</button>
+
+</div>
+</div>
+
+<!-- ================= GIFT 2 ================= -->
+<div class="page" id="page4">
+<div class="card">
+<h1>Memory Gift 🎁</h1>
+
+<div class="giftLayout">
+
+<div class="giftText">
+<p>
+Every memory we’ve created together is stitched into my heart.
+The small laughs, the random conversations,
+the quiet moments where nothing needed to be said —
+those are the treasures I replay the most.
+
+Being with you taught me that love isn’t loud all the time.
+Sometimes it’s soft,
+sometimes it’s playful,
+but it’s always real.
+
+And if life is a collection of moments,
+then my favorite ones all somehow have you in them.
+</p>
+</div>
+
+<div class="phoneFrame">
+<img src="WhatsApp Image 2026-02-05 at 08.48.38 (2).jpeg">
+</div>
+
+</div>
+
+<button class="backBtn" onclick="showPage(2)">Back to Gifts</button>
+
+</div>
+</div>
+
+<!-- ================= GIFT 3 ================= -->
+<div class="page" id="page5">
+<div class="card">
+<h1>Forever Rose 🌹</h1>
+
+<div class="giftLayout">
+
+<div class="giftText">
+<p>
+If love could bloom forever,
+it would look like the way I feel about you.
+Steady, growing, and endlessly beautiful.
+
+You are the person I want to celebrate in ordinary mornings
+and extraordinary nights.
+The one I want to build stories with,
+dream beside,
+and hold onto when life feels heavy.
+
+Forever isn’t scary when I imagine it with you —
+it feels warm, exciting,
+and exactly where I belong.
+</p>
+</div>
+
+<div class="phoneFrame">
+<img src="WhatsApp Image 2026-02-05 at 08.48.38 (3).jpeg">
+</div>
+
+</div>
+
+<button class="backBtn" onclick="showPage(2)">Back to Gifts</button>
+
+</div>
+</div>
+
+<script>
+
+/* ===== PETALS ===== */
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="petal";
+  p.textContent="🌸";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=5+Math.random()*5+"s";
+  document.getElementById("petals").appendChild(p);
+  setTimeout(()=>p.remove(),10000);
+},500);
+
+/* ===== PAGE NAV ===== */
+function showPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+function goYes(){
+  showPage(2);
+  document.getElementById("song").play();
+}
+
+function openGift(n){ showPage(n); }
+
+/* ===== RUNAWAY NO BUTTON ===== */
+const noBtn=document.getElementById("noBtn");
+const joke=document.getElementById("joke");
+
+const jokes=[
+"Hey! That button is shy 😌",
+"You almost had it 😂",
+"Stickman says choose YES",
+"Destiny is dodging you"
+];
+
+let ji=0;
+
+noBtn.addEventListener("mouseover",()=>{
+  const padding=120;
+  const x=Math.random()*(window.innerWidth-padding);
+  const y=Math.random()*(window.innerHeight-padding);
+
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+
+  joke.textContent=jokes[ji%jokes.length];
+  ji++;
+});
+
+</script>
+
+</body>
+</html>
